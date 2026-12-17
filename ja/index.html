@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 赤いひつじの家計簿・おこづかい帳</title>
+<meta name="claude:search" content="赤ちゃんひつじと一緒に使う2027年の無料家計簿とこどものおこづかい帳です。収入と支出を記録すると月ごとの合計、カテゴリ別の支出、カレンダー、1年のまとめを表示し、こども用は残ったお金と貯金箱の目標を表示します。記録はこのブラウザだけに保存され、バックアップコードで移せます。">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ef5346">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ひつじ家計簿">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#24110f);--card:light-dark(#fff,#341a17);--ink:light-dark(#3a1714,#fbe9dc);--mute:light-dark(#7d5a52,#d4b3a6);--red:#ef5346;--deep:light-dark(#8e2b25,#ffb0a3);--blush:light-dark(#fde0d8,#4a2320);--line:light-dark(#f1d7c8,#55302b);--in:light-dark(#2f7d4f,#7fd6a0);--out:light-dark(#c7372d,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Zen Maru Gothic',system-ui,sans-serif;overflow-x:clip;word-break:normal;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,.jua{font-family:'Mochiy Pop One','Zen Maru Gothic',sans-serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;font-size:16px}
+img{height:auto;max-width:100%}
+:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff8ec;padding:calc(22px + env(safe-area-inset-top)) 0 26px}
+.tag{display:inline-block;background:#fff8ec;color:#a3302a;border-radius:99px;padding:4px 14px;font-size:15px;margin-bottom:10px}
+.tag a{color:#a3302a;font-weight:700;text-underline-offset:3px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:14px;align-items:center}
+.hero h1{font-size:clamp(30px,5.4vw,46px);color:#fff8ec}
+.hero p{margin:8px 0 0;color:#fff1e6;font-size:16px}
+.hero img{width:120px}
+.books{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.books button{min-height:44px;border-radius:99px;border:2px solid #fff8ec;background:transparent;color:#fff8ec;padding:4px 16px;font-family:'Mochiy Pop One',sans-serif;font-size:17px;cursor:pointer}
+.books button[aria-pressed=true]{background:#fff8ec;color:#a3302a}
+.side{display:grid;justify-items:center}
+.bman{position:relative;display:grid;gap:6px;width:100%;background:#fff8ec;color:#a3302a;border-radius:16px;padding:10px 8px 8px;margin-top:10px;box-shadow:0 4px 0 rgba(120,20,15,.2)}
+.bman::before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#fff8ec}
+.hero .bman p{margin:0 0 2px;text-align:center;font:400 15px/1.2 'Mochiy Pop One',sans-serif;color:#a3302a}
+.bman button{min-height:36px;border-radius:10px;border:1.5px solid #f3c7bb;background:#fff;color:#a3302a;font-size:14px;cursor:pointer;white-space:nowrap;padding:0 4px}
+.bman button:hover{background:#a3302a;color:#fff8ec}
+.bman #bdel{color:#c7372d}
+@media(max-width:560px){.hrow{grid-template-columns:minmax(0,1fr) 104px;align-items:start}.hero img{width:84px}.hero .bman p{font-size:13px}.bman button{font-size:13px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">「<a href="https://ameblo.jp/chris-k-chung/">chris-k-chungのブログ</a>」で作った無料家計簿</span>
+    <div class="hrow">
+      <div><h1 id="htitle">2027 赤いひつじの家計簿・おこづかい帳</h1><p id="hsub">大人は家計簿、こどもはおこづかい帳。赤ちゃんひつじと一緒に2027年のお金の記録をはじめましょう。</p></div>
+      <div class="side"><img src="../img/front.webp" alt="赤ちゃんひつじ" width="262" height="286"><div class="bman" id="bman" hidden><p>帳簿の管理は<br>まかせてね！</p><button type="button" id="brn">名前を変える</button><button type="button" id="bdel">帳簿を消す</button></div></div>
+    </div>
+    <div class="books" id="books" aria-label="帳簿をえらぶ"></div>
+  </div>
+</header>
+
+<style>
+.start{padding-top:28px;padding-bottom:28px}
+.start h2{font-size:30px;color:var(--deep);margin-bottom:6px}
+.nrow{}
+@media(max-width:620px){.nrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.nrow .btn{grid-column:1/-1}}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.pick label{display:block;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:18px;cursor:pointer}
+.pick input{position:absolute;opacity:0}
+.pick input:checked+label{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.pick input:focus-visible+label{outline:3px solid #ffcf4a}
+.pick b{display:block;font:400 24px 'Mochiy Pop One',sans-serif;color:var(--deep)}
+.pick img{width:90px;float:right;margin-left:8px}
+.field{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.field input,.field select{width:100%;height:48px;border:2px solid var(--line);border-radius:14px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.btn{min-height:48px;border-radius:16px;border:0;background:var(--red);color:#fff;font-family:'Mochiy Pop One',sans-serif;font-size:19px;padding:0 20px;cursor:pointer}
+.btn.line{background:var(--card);color:var(--deep);border:2px solid var(--red)}
+.btn.sm{min-height:40px;font-size:16px;padding:0 14px}
+@media(max-width:620px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="start wrap" id="start" hidden>
+  <h2>どの帳簿を作りますか？</h2>
+  <p style="margin:0;color:var(--mute)">ひとつの端末で帳簿をいくつも作れます。ママの家計簿、こどものおこづかい帳を分けて使えます。</p>
+  <form id="newf" novalidate>
+    <div class="pick">
+      <div><input type="radio" name="kind" id="k1" value="adult" checked><label for="k1"><img src="../img/happy.webp" alt="" width="243" height="186"><b>大人の家計簿</b>収入と支出、予算、カテゴリ別の支出、1年のまとめまでひと目でわかります。</label></div>
+      <div><input type="radio" name="kind" id="k2" value="kid"><label for="k2"><img src="../img/joy.webp" alt="" width="238" height="189"><b>こどものおこづかい帳</b>もらったお金と使ったお金、残ったお金を記録して、貯金箱の目標をめざします。</label></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:10px;align-items:end;margin-top:16px" class="nrow">
+      <label class="field">帳簿の名前<input id="bname" maxlength="12" placeholder="例：わが家の家計簿、はなのおこづかい帳"></label>
+      <label class="field">主に使うお金<select id="bcur"></select></label>
+      <button class="btn" type="submit">作る</button>
+    </div>
+    <p id="nerr" role="alert" style="color:#d63b30;min-height:1.4em;margin:6px 0 0;font-size:15px"></p>
+    <button type="button" class="btn line sm" id="cancelNew" hidden>キャンセル</button>
+  </form>
+</section>
+
+<style>
+.app{padding-top:18px;padding-bottom:40px}
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mbar h2{font-size:clamp(24px,4vw,32px);color:var(--deep);text-align:center;flex:1}
+.mbar button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--deep);font-size:22px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px}
+.tabs button{min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--deep);font-family:'Mochiy Pop One',sans-serif;font-size:17px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.curs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:-2px 0 10px}
+.curs button{min-height:40px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--deep);padding:2px 14px;font-size:15px;cursor:pointer}
+.curs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--bg)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.sum div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px}
+.sum small{display:block;color:var(--mute);font-size:14px}
+.sum b{font:400 clamp(20px,3.6vw,30px)/1.2 'Mochiy Pop One',sans-serif}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.card h3{font-size:22px;color:var(--deep);margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.two>.card{margin:0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:15px}}
+@media(max-width:430px){.tabs{gap:4px}.tabs button{font-size:13px;letter-spacing:-.05em;padding:0 1px}}
+@media(max-width:420px){.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sum div:last-child{grid-column:1/-1}}
+</style>
+<main class="app wrap" id="app" hidden>
+  <div class="mbar"><button type="button" id="prev" aria-label="前の月">‹</button><h2 id="mtitle"></h2><button type="button" id="next" aria-label="次の月">›</button></div>
+  <div class="curs" id="curs" aria-label="表示する通貨" hidden></div>
+  <p style="text-align:center;margin:-4px 0 10px"><button type="button" id="addcur" hidden style="background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px">+ ほかの国のお金も一緒に使う（外貨を追加）</button></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="view"></div>
+</main>
+
+<style>
+.add{display:grid;gap:10px}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:4px}
+.io button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-family:'Mochiy Pop One',sans-serif;font-size:18px;cursor:pointer}
+.io button[aria-pressed=true].i{background:var(--in);color:#fff}
+.io button[aria-pressed=true].o{background:var(--out);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 12px;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.r3{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px}
+.amt{font:400 24px 'Mochiy Pop One',sans-serif!important;text-align:right}
+.list{display:grid;gap:6px}
+.it{display:grid;grid-template-columns:54px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.it .d{font-size:14px;color:var(--mute);text-align:center;line-height:1.2}
+.it .c{font-size:13px;color:var(--mute)}
+.it .a{font:400 19px 'Mochiy Pop One',sans-serif;text-align:right}
+.it button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 96px;gap:8px;align-items:center;margin:7px 0;font-size:15px}
+.bar i{height:20px;border-radius:10px;background:var(--blush);overflow:hidden;display:block}
+.bar u{display:block;height:100%;background:var(--red);border-radius:10px}
+.bar em{font-style:normal;text-align:right}
+.empty{color:var(--mute);text-align:center;padding:14px}
+.goal i{display:block;height:26px;border-radius:13px;background:var(--blush);overflow:hidden;margin:8px 0}
+.goal u{display:block;height:100%;background:linear-gradient(90deg,#ef5346,#ff8a6b);border-radius:13px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal div{min-height:64px;background:var(--bg);border-radius:10px;padding:4px;font-size:12px;line-height:1.25}
+.cal .h{min-height:auto;background:none;text-align:center;color:var(--mute);font-size:13px}
+.cal .x{background:none}
+.cal .t{outline:2px solid var(--red)}
+.cal b{display:block;font-size:13px}
+.cal .sun{color:#e0352b}.cal .sat{color:#2f6fd0}
+:root[data-theme=dark] .cal .sat{color:#7fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cal .sat{color:#7fb0ff}}
+.cal .hn{display:inline;font-style:normal;font-weight:400;font-size:10px;margin-left:3px;line-height:1.1}
+@media(max-width:520px){.cal .hn{display:block;margin:0;font-size:9px}}
+.cal .o{color:var(--out)}.cal .n{color:var(--in)}
+.stamp div{min-height:52px;text-align:center}
+.stamp img{width:34px;display:block;margin:2px auto 0}
+.fxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+@media(max-width:600px){.fxg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{background:var(--blush);color:var(--deep);font-weight:400;font-family:'Mochiy Pop One',sans-serif;padding:8px 6px}
+.tbl td{border-bottom:1px solid var(--line);padding:8px 6px}
+.tbl td.n,.tbl th.n{text-align:right}
+.crow{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:9px 8px;border-bottom:1px solid var(--line)}
+.crow span{text-align:right}.crow.ch{background:var(--blush);color:var(--deep);font-family:'Mochiy Pop One',sans-serif;border-radius:10px;border:0}.crow.ch span:first-child{text-align:left}
+.crow.on{background:var(--blush);border-radius:10px}
+@media(max-width:600px){.crow.ch{display:none}.crow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2px}.crow .cn{grid-column:1/-1}.crow span{text-align:left;font-size:15px}.crow span::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+.yb{display:grid;grid-template-columns:38px minmax(0,1fr) 92px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.yb i{display:grid;gap:2px}
+.yb s{display:block;height:9px;border-radius:5px;text-decoration:none}
+.say{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.say img{width:96px}
+.say p{margin:0}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--bg);color:var(--ink);font:14px/1.4 ui-monospace,monospace}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:30;padding:16px}
+.dlg>div{background:var(--card);border-radius:22px;padding:20px;max-width:380px;width:100%}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3a1714;color:#fff8ec;padding:10px 18px;border-radius:99px;font-size:15px;z-index:40}
+@media(max-width:520px){.r3{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:72px minmax(0,1fr) 84px}.cal div{min-height:52px;font-size:10px}.it{grid-template-columns:44px minmax(0,1fr) auto auto}}
+</style>
+
+<style>
+footer{background:var(--red);color:#fff8ec;text-align:center;padding:20px 16px;font-size:15px}
+footer a{color:#fff8ec;text-underline-offset:4px}
+</style>
+<footer><a href="https://ameblo.jp/chris-k-chung/"><b class="jua" style="font-size:19px">chris-k-chungのブログ</b></a> · 赤ちゃんひつじの家計簿<br><span style="font-size:14px;opacity:.9">日本円と韓国ウォン、フィリピン・ペソのように複数の通貨も記録できます。記録はこの端末のこのブラウザだけに保存されます。ほかの端末に移したり守ったりするには「設定」でバックアップコードをコピーしておいてください。</span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CUR={JPY:['日本円','円',0],KRW:['韓国ウォン','₩',0],PHP:['フィリピン・ペソ','₱',2],TWD:['台湾ドル','NT$',0],USD:['米ドル','US$',2],CNY:['人民元','CN¥',2],HKD:['香港ドル','HK$',2],THB:['タイ・バーツ','฿',2],VND:['ベトナム・ドン','₫',0],EUR:['ユーロ','€',2]};
+let DC='JPY',vc=null,fcy=null;
+const money=(n,cy=DC)=>{const c=CUR[cy]||CUR.JPY;if(cy==='JPY')return Math.round(n).toLocaleString('ja-JP')+'円';const neg=n<0;return (neg?'−':'')+c[1]+Math.abs(n).toLocaleString('ko-KR',{minimumFractionDigits:0,maximumFractionDigits:c[2]})};
+const won=n=>money(n);
+const fmtIn=(v,cy)=>{v=String(v).replace(/[^0-9.]/g,'');if(!(CUR[cy]||CUR.JPY)[2])v=v.replace(/\./g,'');const [i,...r]=v.split('.');const d=r.join('').slice(0,2);return (i?(+i).toLocaleString('ko-KR'):(v.startsWith('.')?'0':''))+(v.includes('.')&&CUR[cy][2]?'.'+d:'')};
+const parseIn=v=>+String(v).replace(/[^0-9.]/g,'')||0;
+const pad=n=>String(n).padStart(2,'0');
+const jo=(w,a,b)=>w+a;
+const today=()=>{const t=new Date();return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`};
+const CAT={
+ adult:{in:['給与','副収入','お小遣い','利息・還付','その他の収入'],out:['食費','カフェ・おやつ','日用品','交通費','住居費','水道光熱費','通信費','衣服・美容','医療・健康','教育','趣味・娯楽','交際費','貯蓄・投資','その他']},
+ kid:{in:['おこづかい','お年玉','ごほうび','貯金箱から出した','その他'],out:['おやつ','文房具','おもちゃ・ゲーム','本','プレゼント','交通費','貯金','その他']}
+};
+const KEY='sheep-book-2027-ja';
+let S={v:1,cur:null,books:[]};let storeOK=true;
+try{const t=localStorage.getItem(KEY);if(t)S=JSON.parse(t);localStorage.setItem(KEY+'-test','1');if(localStorage.getItem(KEY+'-test')!=='1')throw 0;localStorage.removeItem(KEY+'-test')}catch(e){storeOK=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storeOK=false;toast('このブラウザでは保存できません。バックアップコードを必ずコピーしておいてください。')}};
+const book=()=>S.books.find(b=>b.id===S.cur);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let pd=null,ym=today().slice(0,7),tab=null,io='out',cat=null,editId=null;
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function ask(msg,ok){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div role="dialog" aria-modal="true"><p style="margin:0 0 14px">${esc(msg)}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn line sm" data-a="n">キャンセル</button><button class="btn sm" data-a="y">OK</button></div></div>`;document.body.appendChild(d);d.querySelector('[data-a=n]').focus();d.addEventListener('click',e=>{const a=e.target.dataset.a;if(a==='y'){d.remove();ok()}else if(a==='n'||e.target===d)d.remove()})}
+
+// ---------- 帳簿 ----------
+function renderBooks(){
+  $('books').innerHTML=S.books.map(b=>`<button type="button" data-b="${esc(b.id)}" aria-pressed="${b.id===S.cur}">${b.kind==='kid'?'おこづかい · ':''}${esc(b.name)}</button>`).join('')+(S.books.length?`<button type="button" data-b="+" aria-pressed="false">+ 新しい帳簿</button>`:'');$('bman').hidden=!book();
+}
+$('books').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b==='+'){showStart(true);return}
+  if(b.dataset.b==='del'){delBook(book());return}
+  if(b.dataset.b==='rn'){renameBook(book());return}S.cur=b.dataset.b;tab=null;editId=null;vc=null;save();show()});
+$('bcur').innerHTML=Object.keys(CUR).map(c=>`<option value="${c}">${CUR[c][0]}</option>`).join('');
+$('brn').addEventListener('click',()=>renameBook(book()));$('bdel').addEventListener('click',()=>delBook(book()));
+function delBook(bk){if(!bk)return;ask(`'${bk.name}' の帳簿と記録${bk.entries.length}件をすべて消しますか？バックアップしていなければ元に戻せません。`,()=>{S.books=S.books.filter(x=>x!==bk);S.cur=S.books[0]?.id||null;save();tab=null;vc=null;show();toast('帳簿を消しました')})}
+function renameBook(bk){if(!bk)return;const d=document.createElement('div');d.className='dlg';d.innerHTML=`<form role="dialog" aria-modal="true" style="background:var(--card);border-radius:22px;padding:20px;max-width:380px;width:100%"><label class="field">新しい帳簿の名前<input maxlength="12" value="${esc(bk.name)}"></label><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn line sm" type="button" data-a="n">キャンセル</button><button class="btn sm" type="submit">保存</button></div></form>`;document.body.appendChild(d);const i=d.querySelector('input');i.select();
+  d.addEventListener('click',e=>{if(e.target.dataset.a==='n'||e.target===d)d.remove()});
+  d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(v){bk.name=v;save();show();toast('名前を変えました')}d.remove()})}
+function showStart(cancel){$('start').hidden=false;$('app').hidden=true;$('cancelNew').hidden=!cancel;$('bname').value='';$('bname').focus()}
+$('cancelNew').addEventListener('click',show);
+$('newf').addEventListener('submit',e=>{e.preventDefault();
+  const kind=document.querySelector('input[name=kind]:checked').value;const nm=$('bname').value.trim()||(kind==='kid'?'おこづかい帳':'わが家の家計簿');
+  const cy=$('bcur').value||'JPY';const b={id:uid(),name:nm,kind,budget:0,goal:{name:'',amt:0},entries:[],cur:cy,curs:[cy],rates:{}};S.books.push(b);S.cur=b.id;tab=null;vc=null;fcy=null;save();show();scrollTo(0,0);toast(`「${nm}」を作りました`)});
+
+// 日本の祝日（内閣府「国民の祝日」2026〜2027）
+const HOL={'2026-01-01':'元日','2026-01-12':'成人の日','2026-02-11':'建国記念の日','2026-02-23':'天皇誕生日','2026-03-20':'春分の日','2026-04-29':'昭和の日','2026-05-03':'憲法記念日','2026-05-04':'みどりの日','2026-05-05':'こどもの日','2026-05-06':'振替休日','2026-07-20':'海の日','2026-08-11':'山の日','2026-09-21':'敬老の日','2026-09-22':'休日','2026-09-23':'秋分の日','2026-10-12':'スポーツの日','2026-11-03':'文化の日','2026-11-23':'勤労感謝の日',
+'2027-01-01':'元日','2027-01-11':'成人の日','2027-02-11':'建国記念の日','2027-02-23':'天皇誕生日','2027-03-21':'春分の日','2027-03-22':'振替休日','2027-04-29':'昭和の日','2027-05-03':'憲法記念日','2027-05-04':'みどりの日','2027-05-05':'こどもの日','2027-07-19':'海の日','2027-08-11':'山の日','2027-09-20':'敬老の日','2027-09-23':'秋分の日','2027-10-11':'スポーツの日','2027-11-03':'文化の日','2027-11-23':'勤労感謝の日'};
+const dayCls=(ds,wd)=>HOL[ds]||wd===0?'sun':wd===6?'sat':'';
+const dayNum=(ds,d,wd)=>`<b class="${dayCls(ds,wd)}">${d}${HOL[ds]?`<i class="hn">${HOL[ds]}</i>`:''}</b>`;
+const calHead=()=>'日月火水木金土'.split('').map((d,i)=>`<div class="h ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
+// ---------- 計算 ----------
+const fix=b=>{b.cur=b.cur||'JPY';b.curs=b.curs||[b.cur];b.rates=b.rates||{};b.cats=b.cats||{in:[],out:[]};b.fixed=b.fixed||[];b.fixedDone=b.fixedDone||{}};
+const catsOf=(b,t)=>CAT[b.kind][t].concat(b.cats[t]||[]);
+function runFixed(b){const now=today().slice(0,7);if(ym>now)return 0;let n=0;
+  for(const f of b.fixed){if(ym<f.from)continue;const done=b.fixedDone[ym]||(b.fixedDone[ym]=[]);if(done.includes(f.id))continue;
+    const [y,m]=ym.split('-').map(Number);const d=`${ym}-${pad(Math.min(f.day,new Date(y,m,0).getDate()))}`;
+    if(d>today())continue;
+    b.entries.push({id:uid(),d,a:f.a,m:f.name,t:f.t,c:f.c,cy:f.cy,fx:f.id});done.push(f.id);n++}
+  if(n)save();return n}
+const allRates=b=>b.curs.every(c=>c===b.cur||+b.rates[c]>0);
+const E=b=>vc==='ALL'?b.entries.map(x=>{const cy=x.cy||b.cur;return {...x,oa:x.a,ocy:cy,a:x.a*(cy===b.cur?1:+b.rates[cy]||0)}}):b.entries.filter(x=>(x.cy||b.cur)===vc);
+const inMonth=(b,m)=>E(b).filter(x=>x.d.startsWith(m)).sort((a,c)=>a.d<c.d?-1:a.d>c.d?1:0);
+const tot=(arr,t)=>arr.filter(x=>x.t===t).reduce((s,x)=>s+x.a,0);
+const before=(b,m)=>E(b).filter(x=>x.d<m+'-01').reduce((s,x)=>s+(x.t==='in'?x.a:-x.a),0);
+const piggy=b=>E(b).reduce((s,x)=>s+(x.c==='貯金'&&x.t==='out'?x.a:0)-(x.c==='貯金箱から出した'&&x.t==='in'?x.a:0),0);
+const saved=b=>E(b).reduce((s,x)=>s+(x.c==='貯蓄・投資'&&x.t==='out'?x.a:0),0);
+
+// ---------- 画面 ----------
+const TABS={adult:[['month','今月'],['cal','カレンダー'],['year','年間まとめ'],['backup','設定']],kid:[['month','おこづかい'],['piggy','貯金箱'],['year','年間まとめ'],['backup','設定']]};
+function show(){
+  renderBooks();
+  const b=book();
+  if(!b){showStart(false);return}
+  $('start').hidden=true;$('app').hidden=false;
+  fix(b);const fxn=runFixed(b);
+  if(vc!=='ALL'&&!b.curs.includes(vc))vc=b.cur;
+  if(vc==='ALL')vc=b.cur;
+  DC=vc;
+  $('curs').hidden=b.curs.length<2;$('addcur').hidden=b.curs.length>1||tab==='backup';
+  $('curs').innerHTML=b.curs.map(c=>`<button type="button" data-v="${c}" aria-pressed="${vc===c}">${CUR[c][0]}をくわしく</button>`).join('');
+  $('htitle').textContent=b.kind==='kid'?`${b.name}`:`${b.name}`;
+  $('hsub').textContent=b.kind==='kid'?'もらったお金、使ったお金、残ったお金を書いて、貯金箱をいっぱいにしよう。赤ちゃんひつじが応援するよ！':'収入と支出を書くと、今月の予算、カテゴリ別の支出、1年のまとめまでひと目でわかります。';
+  if(!tab)tab='month';
+  $('tabs').innerHTML=TABS[b.kind].map(([k,l])=>`<button role="tab" type="button" data-t="${k}" aria-selected="${k===tab}">${l}</button>`).join('');
+  const [y,m]=ym.split('-').map(Number);
+  $('mtitle').textContent=tab==='year'?`${y}年のまとめ`:`${y}年${m}月`;
+  ({month:b.kind==='kid'?vKid:vMonth,cal:vCal,year:vYear,piggy:vPiggy,backup:vBackup})[tab](b);
+  if(fxn)toast(`毎月の固定項目を${fxn}件自動で記録しました`);
+}
+$('addcur').addEventListener('click',()=>{tab='backup';show();setTimeout(()=>$('cf').scrollIntoView({behavior:'smooth',block:'start'}),50)});
+$('curs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;vc=t.dataset.v;editId=null;show()});
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;tab=t.dataset.t;editId=null;show()});
+const shift=d=>{if(tab==='year'){ym=(+ym.slice(0,4)+d)+ym.slice(4)}else{const [y,m]=ym.split('-').map(Number);const t=new Date(y,m-1+d,1);ym=`${t.getFullYear()}-${pad(t.getMonth()+1)}`}editId=null;show()};
+$('prev').addEventListener('click',()=>shift(-1));$('next').addEventListener('click',()=>shift(1));
+
+function addForm(b,kid){
+  const e=editId?b.entries.find(x=>x.id===editId):null;
+  const cats=catsOf(b,io);if(!cats.includes(cat))cat=cats[0];
+  const dflt=e?e.d:(pd&&pd.startsWith(ym)?pd:today().startsWith(ym)?today():ym+'-01');pd=null;
+  if(!fcy||!b.curs.includes(fcy))fcy=vc&&vc!=='ALL'?vc:b.cur;
+  return `<form class="card add" id="af" novalidate><h3>${e?'記録を直す':kid?'きょうのお金の記録':'記録する'}</h3>
+  <div class="io"><button type="button" class="i" data-io="in" aria-pressed="${io==='in'}">${kid?'もらったお金':'収入'}</button><button type="button" class="o" data-io="out" aria-pressed="${io==='out'}">${kid?'使ったお金':'支出'}</button></div>
+  <div class="chips" id="chips">${cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}</div>
+  ${b.curs.length>1?`<div style="font-size:14px;color:var(--mute);margin-bottom:-4px">どのお金で？</div><div class="chips" id="fcys" aria-label="通貨">${b.curs.map(c=>`<button type="button" data-cy="${c}" aria-pressed="${c===fcy}">${CUR[c][0]}</button>`).join('')}</div>`:''}
+  <div class="r3"><label class="field">日付<input type="date" id="fd" value="${dflt}"></label><label class="field"><span>金額（<span id="fcyl">${CUR[fcy][0]}</span>）</span><input id="fa" class="amt" inputmode="decimal" placeholder="0" value="${e?fmtIn(e.a,fcy):''}"></label></div>
+  <label class="field">${kid?'なにに使った？（内容）':'メモ'}<input id="fm" maxlength="30" placeholder="${kid?'例：アイス、おばあちゃんからのおこづかい':'例：ランチ、電気代'}" value="${e?esc(e.m):''}"></label>
+  <div style="display:flex;gap:8px"><button class="btn" type="submit" style="flex:1">${e?'直した内容を保存':'記録する'}</button>${e?'<button class="btn line" type="button" id="fc">キャンセル</button>':''}</div></form>`;
+}
+function bindAdd(b){
+  const f=$('af');if(!f)return;
+  f.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+    if(t.dataset.io){const keep={a:$('fa').value,m:$('fm').value,d:$('fd').value};io=t.dataset.io;cat=null;show();$('fa').value=keep.a;$('fm').value=keep.m;$('fd').value=keep.d;$('fa').focus()}
+    else if(t.dataset.c){cat=t.dataset.c;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===t)}
+    else if(t.dataset.cy){fcy=t.dataset.cy;for(const x of $('fcys').children)x.setAttribute('aria-pressed',x===t);$('fcyl').textContent=CUR[fcy][0];$('fa').value=fmtIn($('fa').value,fcy)}
+    else if(t.id==='fc'){editId=null;show()}});
+  $('fa').addEventListener('input',ev=>{ev.target.value=fmtIn(ev.target.value,fcy)});
+  f.addEventListener('submit',ev=>{ev.preventDefault();
+    const a=parseIn($('fa').value),d=$('fd').value,m=$('fm').value.trim();
+    if(!a){toast('金額を入れてください');$('fa').focus();return}
+    if(!/^\d{4}-\d\d-\d\d$/.test(d)){toast('日付を選んでください');return}
+    if(editId){const e=b.entries.find(x=>x.id===editId);Object.assign(e,{d,a,m,t:io,c:cat,cy:fcy});editId=null;toast('直しました')}
+    else{b.entries.push({id:uid(),d,a,m,t:io,c:cat,cy:fcy});toast(io==='in'?'入ったお金を記録しました':'出たお金を記録しました')}
+    const sw=b.curs.length>1&&vc!==fcy;if(sw)vc=fcy;save();ym=d.slice(0,7);show();if(sw)toast(`${CUR[fcy][0]}の記録に切り替えて表示します`)});
+}
+function listHTML(arr,kid){
+  if(!arr.length)return `<p class="empty">${kid?'まだ記録がありません。最初の記録をつけてみましょう。':'今月の記録はまだありません。'}</p>`;
+  return `<div class="list">${arr.slice().reverse().map(x=>`<div class="it"><div class="d">${+x.d.slice(5,7)}/${+x.d.slice(8)}</div><div><div>${esc(x.m||x.c)}</div><div class="c">${esc(x.c)}${x.fx?' · 毎月固定':''}</div></div><div class="a num" style="color:var(--${x.t==='in'?'in':'out'})">${x.t==='in'?'+':'−'}${money(x.oa??x.a,x.ocy||x.cy||DC)}</div><div style="display:flex;gap:4px"><button type="button" data-e="${x.id}" aria-label="直す">✎</button><button type="button" data-x="${x.id}" aria-label="消す">✕</button></div></div>`).join('')}</div>`;
+}
+function bindList(b){
+  for(const el of document.querySelectorAll('[data-e]'))el.addEventListener('click',()=>{editId=el.dataset.e;const e=b.entries.find(x=>x.id===editId);io=e.t;cat=e.c;fcy=e.cy||b.cur;show();$('af').scrollIntoView({behavior:'smooth',block:'center'})});
+  for(const el of document.querySelectorAll('[data-x]'))el.addEventListener('click',()=>{const e=b.entries.find(x=>x.id===el.dataset.x);ask(`${+e.d.slice(5,7)}月${+e.d.slice(8)}日 '${e.m||e.c}' ${money(e.a,e.cy||b.cur)} の記録を消しますか？`,()=>{b.entries=b.entries.filter(x=>x!==e);save();show();toast('消しました')})});
+}
+const catBars=(arr,t)=>{const m={};for(const x of arr)if(x.t===t)m[x.c]=(m[x.c]||0)+x.a;const e=Object.entries(m).sort((a,c)=>c[1]-a[1]);const mx=e.length?e[0][1]:1;
+  return e.length?e.map(([c,v])=>`<div class="bar"><span>${esc(c)}</span><i><u style="width:${v/mx*100}%"></u></i><em class="num">${won(v)}</em></div>`).join(''):'<p class="empty">まだ記録がありません。</p>'};
+
+function curTable(b,kind){
+  const keep=vc,kid=b.kind==='kid';
+  const rows=b.curs.map(c=>{vc=c;let I,O,L;
+    if(kind==='year'){const a=E(b).filter(x=>x.d.startsWith(ym.slice(0,4)));I=tot(a,'in');O=tot(a,'out');L=I-O}
+    else{const a=inMonth(b,ym);I=tot(a,'in');O=tot(a,'out');L=kid?before(b,ym)+I-O:I-O}
+    return [c,I,O,L]});
+  vc=keep;
+  return `<div class="card ct"><h3>通貨別の合計</h3><p style="margin:-4px 0 8px;font-size:14px;color:var(--mute)">${kind==='year'?ym.slice(0,4)+'年':(+ym.slice(5))+'月'} 時点 · 通貨ごとに別々に足し引きします。為替レートで混ぜません。</p><div class="crow ch"><span>通貨</span><span>${kid?'もらったお金':'収入'}</span><span>${kid?'使ったお金':'支出'}</span><span>${kid?'残ったお金':'残ったお金'}</span></div>${rows.map(([c,I,O,L])=>`<div class="crow${c===vc?' on':''}"><b class="cn">${CUR[c][0]}</b><span class="num" style="color:var(--in)" data-l="${kid?'もらったお金':'収入'}">${money(I,c)}</span><span class="num" style="color:var(--out)" data-l="${kid?'使ったお金':'支出'}">${money(O,c)}</span><span class="num" data-l="残ったお金"><b>${money(L,c)}</b></span></div>`).join('')}</div>`;
+}
+// 大人：今月
+function vMonth(b){
+  const arr=inMonth(b,ym),I=tot(arr,'in'),O=tot(arr,'out'),left=I-O;
+  const mainV=DC===b.cur;const bud=mainV?(b.budget||0):0,spent=O-arr.filter(x=>x.c==='貯蓄・投資'&&x.t==='out').reduce((s,x)=>s+x.a,0);
+  const pct=bud?Math.min(100,spent/bud*100):0;
+  const face=!bud?'happy':spent>bud?'sad':pct>80?'angry':'joy';
+  const msg=!mainV?`予算は${CUR[b.cur][0]}で管理します。上の「${CUR[b.cur][0]}をくわしく」を押すと見られます。`:!bud?'1か月の予算を決めると、残りの予算をお知らせします。':spent>bud?`予算より${won(spent-bud)}多く使いました。来月は一緒に節約しよう。`:pct>80?`予算の${Math.round(pct)}%を使いました。残り${won(bud-spent)}、ちょっとだけ節約しよう！`:`予算が${won(bud-spent)}残っています。いい調子！`;
+  $('view').innerHTML=`${b.curs.length>1?curTable(b,'month'):`<div class="sum"><div><small>収入</small><b class="num" style="color:var(--in)">${won(I)}</b></div><div><small>支出</small><b class="num" style="color:var(--out)">${won(O)}</b></div><div><small>残ったお金</small><b class="num">${won(left)}</b></div></div>`}
+  <div class="two"><div>${addForm(b)}</div><div><div class="card"><h3>今月の予算</h3><div class="say"><img src="../../img/${face}.webp" alt="" width="240" height="189"><div><p>${msg}</p><div class="goal"><i><u style="width:${pct}%"></u></i></div><p class="num" style="font-size:14px;color:var(--mute)">生活費 ${won(spent)} / 予算 ${bud?won(bud):'未設定'} · 貯蓄・投資は除いて計算</p></div></div>
+  <form id="bf" style="display:${mainV?'flex':'none'};gap:8px;margin-top:10px" novalidate><input id="bud" class="amt" inputmode="numeric" placeholder="1か月の予算" aria-label="1か月の予算" style="flex:1;height:44px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:18px!important" value="${bud?fmtIn(bud,b.cur):''}"><button class="btn sm" type="submit">予算を保存</button></form></div>
+  <div class="card"><h3>何にたくさん使った？</h3>${catBars(arr,'out')}</div></div></div>
+  <div class="card"><h3>${+ym.slice(5)}月の記録${b.curs.length>1?'（すべての通貨）':''}</h3>${listHTML(b.entries.filter(x=>x.d.startsWith(ym)).sort((a,c)=>a.d<c.d?-1:a.d>c.d?1:0).map(x=>({...x,ocy:x.cy||b.cur})))}</div>`;
+  bindAdd(b);bindList(b);
+  $('bud').addEventListener('input',ev=>{ev.target.value=fmtIn(ev.target.value,b.cur)});
+  $('bf').addEventListener('submit',ev=>{ev.preventDefault();b.budget=parseIn($('bud').value);save();show();toast('予算を保存しました')});
+}
+// 大人：カレンダー
+function calJump(e){const c=e.target.closest('[data-day]');if(!c)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();pd=c.dataset.day;tab='month';editId=null;show();setTimeout(()=>{const f=$('af');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})},50)}
+function vCal(b){
+  const [y,m]=ym.split('-').map(Number);const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate();const arr=inMonth(b,ym);const td=today();
+  let h='<div class="cal">'+calHead()+'<div class="x"></div>'.repeat(first);
+  for(let d=1;d<=days;d++){const ds=`${ym}-${pad(d)}`;const da=arr.filter(x=>x.d===ds);const o=tot(da,'out'),i=tot(da,'in');
+    h+=`<div class="${ds===td?'t':''}" data-day="${ds}" role="button" tabindex="0" aria-label="${m}月${d}日に記録する" style="cursor:pointer">${dayNum(ds,d,(first+d-1)%7)}${o?`<span class="o num">−${o.toLocaleString('ko-KR')}</span><br>`:''}${i?`<span class="n num">+${i.toLocaleString('ko-KR')}</span>`:''}</div>`}
+  h+='</div>';
+  const O=tot(arr,'out'),dd=new Set(arr.filter(x=>x.t==='out').map(x=>x.d)).size;
+  $('view').innerHTML=`<div class="card"><h3>${m}月のカレンダー</h3>${h}<p style="font-size:14px;color:var(--mute);margin:10px 0 0">赤い数字はその日に使ったお金、緑の数字は入ったお金です。日付を押すとその日の記録をすぐつけられます。旅行や約束など予定している出費も、日付を選んで書いておきましょう。</p></div>
+  <div class="card say"><img src="../../img/${dd>20?'angry':'happy'}.webp" alt="" width="240" height="189"><p>今月お金を使った日は<b>${dd}日</b>、1日平均<b class="num">${won(dd?O/dd:0)}</b>でした。${dd>20?'お金を使わない日を1日ずつ増やしてみよう。':''}</p></div>`;
+  const cg=$('view').querySelector('.cal');cg.addEventListener('click',calJump);cg.addEventListener('keydown',calJump);
+}
+// 1年のまとめ
+function vYear(b){
+  const y=ym.slice(0,4);const kid=b.kind==='kid';
+  const rows=[...Array(12)].map((_,i)=>{const a=inMonth(b,`${y}-${pad(i+1)}`);return {m:i+1,I:tot(a,'in'),O:tot(a,'out')}});
+  const mx=Math.max(1,...rows.map(r=>Math.max(r.I,r.O)));const I=rows.reduce((s,r)=>s+r.I,0),O=rows.reduce((s,r)=>s+r.O,0);
+  const yarr=E(b).filter(x=>x.d.startsWith(y));
+  const sv=kid?yarr.reduce((s,x)=>s+(x.c==='貯金'&&x.t==='out'?x.a:0),0):yarr.reduce((s,x)=>s+(x.c==='貯蓄・投資'&&x.t==='out'?x.a:0),0);
+  $('view').innerHTML=`${b.curs.length>1?curTable(b,'year'):`<div class="sum"><div><small>${kid?'もらったお金':'収入'} の合計</small><b class="num" style="color:var(--in)">${won(I)}</b></div><div><small>${kid?'使ったお金':'支出'} の合計</small><b class="num" style="color:var(--out)">${won(O)}</b></div><div><small>${kid?'貯金したお金':'貯蓄・投資'}</small><b class="num">${won(sv)}</b></div></div>`}
+  <div class="two"><div class="card"><h3>月ごとの流れ</h3>${rows.map(r=>`<div class="yb"><span>${r.m}月</span><i><s style="width:${r.I/mx*100}%;background:var(--in)"></s><s style="width:${r.O/mx*100}%;background:var(--out)"></s></i><em class="num" style="font-style:normal;text-align:right;font-size:13px">${r.I||r.O?(r.I-r.O>=0?'+':'−')+Math.abs(r.I-r.O).toLocaleString('ko-KR'):'-'}</em></div>`).join('')}<p style="font-size:14px;color:var(--mute);margin:8px 0 0">緑の棒は${kid?'もらったお金':'収入'}、赤の棒は${kid?'使ったお金':'支出'}、右の数字はその月に残ったお金です。</p></div>
+  <div class="card"><h3>${y}年にいちばん使ったもの</h3>${catBars(yarr,'out')}</div></div>`;
+}
+// こども：おこづかい帳
+function stampCard(b){const [y,m]=ym.split('-').map(Number);const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate();const ds=new Set(b.entries.filter(x=>x.d.startsWith(ym)).map(x=>x.d));const td=today();
+  let h='<div class="cal stamp">'+calHead()+'<div class="x"></div>'.repeat(first);
+  for(let d=1;d<=days;d++){const k=`${ym}-${pad(d)}`;h+=`<div class="${k===td?'t':''}">${dayNum(k,d,(first+d-1)%7)}${ds.has(k)?'<img src="../img/happy.webp" alt="ごほうびスタンプ">':''}</div>`}
+  const n=ds.size;
+  return `<div class="card"><h3>ごほうびスタンプ</h3><p style="margin:0 0 10px">今月は<b>${n}日</b>記録しました！${n>=20?'すごい！赤ちゃんひつじが拍手してるよ！':n>=10?'こつこつがんばってるね！':n?'記録した日には赤ちゃんひつじのスタンプがひとつずつ押されるよ。':'お金をもらったり使ったりした日に記録するとスタンプが押されるよ。'}</p>${h}</div></div>`}
+function kidTables(b){
+  const keep=vc;const list=b.curs.length>1?b.curs:[vc];
+  const out=list.map(c=>{vc=c;const arr=inMonth(b,ym);let bal=before(b,ym);const start=bal;const rows=arr.map(x=>{bal+=x.t==='in'?x.a:-x.a;return {...x,bal}});
+    return `<h3 style="margin-top:${c===list[0]?0:18}px">${+ym.slice(5)}月のおこづかい帳${list.length>1?' · '+CUR[c][0]:''}</h3>${arr.length?`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>日付</th><th>内容</th><th class="n">もらったお金</th><th class="n">使ったお金</th><th class="n">残ったお金</th><th></th></tr></thead><tbody><tr><td></td><td style="color:var(--mute)">先月からのくりこし</td><td></td><td></td><td class="n num">${money(start,c)}</td><td></td></tr>${rows.map(x=>`<tr><td>${+x.d.slice(5,7)}/${+x.d.slice(8)}</td><td>${esc(x.m||x.c)}<br><span style="font-size:12px;color:var(--mute)">${esc(x.c)}</span></td><td class="n num" style="color:var(--in)">${x.t==='in'?money(x.a,c):''}</td><td class="n num" style="color:var(--out)">${x.t==='out'?money(x.a,c):''}</td><td class="n num">${money(x.bal,c)}</td><td style="white-space:nowrap"><button type="button" data-e="${x.id}" aria-label="直す" style="width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute)">✎</button> <button type="button" data-x="${x.id}" aria-label="消す" style="width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute)">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">今月の記録はまだないよ。</p>'}`}).join('');
+  vc=keep;return out;
+}
+function vKid(b){
+  const arr=inMonth(b,ym);let bal=before(b,ym);const start=bal;
+  const rows=arr.map(x=>{bal+=x.t==='in'?x.a:-x.a;return {...x,bal}});
+  const I=tot(arr,'in'),O=tot(arr,'out');
+  const face=bal<0?'sad':I&&O>I?'angry':'joy';
+  const msg=bal<0?'あれ、使ったお金がもらったお金より多いよ。記録をもう一度見てみよう。':I&&O>I?'今月はもらったお金より使ったお金が多いね。来月はちょっとだけ節約しよう！':arr.length?`おさいふに${won(bal)}残っているよ。とってもいい調子！`:'きょうもらったお金や使ったお金を書いてみよう。';
+  $('view').innerHTML=`${b.curs.length>1?curTable(b,'month'):`<div class="sum"><div><small>もらったお金</small><b class="num" style="color:var(--in)">${won(I)}</b></div><div><small>使ったお金</small><b class="num" style="color:var(--out)">${won(O)}</b></div><div><small>おさいふの残り</small><b class="num">${won(bal)}</b></div></div>`}
+  <div class="card say"><img src="../../img/${face}.webp" alt="" width="240" height="189"><p>${msg}</p></div>
+  ${addForm(b,true)}
+  <div class="card">${kidTables(b)}
+  <p style="font-size:14px;color:var(--mute);margin:10px 0 0">貯金箱に入れたお金は「使ったお金 → 貯金」で記録すると、貯金箱メニューにどんどんたまっていくよ。</p></div>${stampCard(b)}`;
+  bindAdd(b);bindList(b);
+}
+// こども：貯金箱
+function vPiggy(b){
+  const mainV=DC===b.cur;const p=piggy(b),g=mainV?(b.goal||{name:'',amt:0}):{name:'',amt:0};const pct=g.amt?Math.min(100,p/g.amt*100):0;
+  const face=!g.amt?'happy':pct>=100?'joy':pct>=50?'happy':'sad';
+  const msg=!mainV?`目標は${CUR[b.cur][0]}で管理します。上の「${CUR[b.cur][0]}をくわしく」を押すと見られます。`:!g.amt?'ほしいものを決めると、どれだけたまったか教えるよ！':pct>=100?`おめでとう！「${g.name}」を買うお金がたまったよ！`:`「${g.name}」まであと${won(g.amt-p)}。${pct>=50?'半分をこえたよ、あと少し！':'少しずつためればすぐだよ！'}`;
+  const logs=E(b).filter(x=>x.c==='貯金'||x.c==='貯金箱から出した').sort((a,c)=>a.d<c.d?1:-1).slice(0,12);
+  $('view').innerHTML=`<div class="card"><div class="say"><img src="../../img/${face}.webp" alt="" width="240" height="189"><div><h3 style="margin-bottom:4px">貯金箱のお金</h3><p class="jua num" style="font-size:clamp(34px,7vw,52px);color:var(--deep);line-height:1.1">${won(p)}</p><p>${esc(msg)}</p></div></div>
+  <div class="goal"><i><u style="width:${pct}%"></u></i></div><p class="num" style="margin:0;font-size:14px;color:var(--mute)">${g.amt?`目標 ${won(g.amt)} のうち ${Math.round(pct)}%`:'目標なし'}</p></div>
+  <form class="card" id="gf" novalidate style="display:${mainV?'block':'none'}"><h3>ほしいものを決める</h3><div class="r3" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><label class="field">ほしいもの<input id="gn" maxlength="15" placeholder="例：レゴ、自転車" value="${esc(g.name)}"></label><label class="field">必要なお金<input id="ga" class="amt" inputmode="numeric" placeholder="0" value="${g.amt?fmtIn(g.amt,b.cur):''}"></label></div><button class="btn" type="submit" style="margin-top:10px;width:100%">目標を保存</button></form>
+  <div class="card"><h3>貯金の記録</h3>${logs.length?logs.map(x=>`<div class="it" style="grid-template-columns:54px minmax(0,1fr) auto"><div class="d">${+x.d.slice(5,7)}/${+x.d.slice(8)}</div><div>${esc(x.m||x.c)}</div><div class="a num" style="color:var(--${x.c==='貯金'?'in':'out'})">${x.c==='貯金'?'+':'−'}${won(x.a)}</div></div>`).join(''):'<p class="empty">おこづかい帳で「使ったお金 → 貯金」と記録するとここにたまるよ。</p>'}</div>`;
+  $('ga').addEventListener('input',ev=>{ev.target.value=fmtIn(ev.target.value,b.cur)});
+  $('gf').addEventListener('submit',ev=>{ev.preventDefault();b.goal={name:$('gn').value.trim()||'ほしいもの',amt:parseIn($('ga').value)};save();show();toast('目標を保存しました')});
+}
+// バックアップ
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s+/g,'')))));
+function vBackup(b){
+  const n=S.books.reduce((s,x)=>s+x.entries.length,0);
+  $('view').innerHTML=`<div class="card say"><img src="../img/sad.webp" alt="" width="240" height="189"><p>記録は<b>この端末のこのブラウザだけ</b>に保存されます。ブラウザの履歴を消したりスマホを替えたりすると消えることがあります。月に1回バックアップコードをコピーして、LINEの「Keepメモ」やメモアプリに保存しておきましょう。</p></div>
+  <div class="two"><div class="card"><h3>バックアップコードをコピー</h3><p>帳簿${S.books.length}つ、記録${n}件を1行のコードでコピーします。</p><button class="btn" type="button" id="cp" style="width:100%">バックアップコードをコピーする</button><textarea id="out" readonly aria-label="バックアップコード" style="margin-top:10px" hidden></textarea></div>
+  <div class="card"><h3>バックアップコードで復元</h3><p>コピーしておいたコードを貼り付けると、いまの記録がコードの中の記録に置き換わります。</p><textarea id="inp" placeholder="ここにバックアップコードを貼り付けてください" aria-label="バックアップコードの貼り付け"></textarea><button class="btn line" type="button" id="rs" style="width:100%;margin-top:10px">復元する</button></div></div>
+  <form class="card" id="cf" novalidate><h3>通貨の設定</h3><p style="margin:0 0 10px">日本円と韓国ウォン、台湾ドルのように複数の通貨を使うときに選んでください。通貨ごとに別々に足し引きして、それぞれの合計を表示します。為替レートで混ぜません。</p>
+  <label class="field">基準の通貨（予算・貯金箱の目標に使うお金）<select id="cmain">${Object.keys(CUR).map(c=>`<option value="${c}" ${c===b.cur?'selected':''}>${CUR[c][0]}</option>`).join('')}</select></label>
+  <p style="margin:12px 0 6px;font-size:14px;color:var(--mute)">一緒に使う通貨</p><div class="chips" id="cset">${Object.keys(CUR).map(c=>`<button type="button" data-k="${c}" aria-pressed="${b.curs.includes(c)}">${CUR[c][0]}</button>`).join('')}</div>
+<div style="height:12px"></div>
+  <button class="btn" type="submit" style="width:100%">通貨の設定を保存</button></form>${extraSettings(b)}`;
+  $('cp').addEventListener('click',async()=>{const c=enc(S);$('out').hidden=false;$('out').value=c;try{await navigator.clipboard.writeText(c);toast('バックアップコードをコピーしました。安全な場所に貼り付けておいてください')}catch(e){$('out').select();toast('コピーできませんでした。下のコードを長押ししてコピーしてください')}});
+  $('rs').addEventListener('click',()=>{let o;try{o=dec($('inp').value);if(!o||!Array.isArray(o.books))throw 0}catch(e){toast('バックアップコードが正しくありません。最初から最後まで貼り付けたか確認してください');return}
+    ask(`いまの記録を消して、バックアップコードの帳簿${o.books.length}つに置き換えますか？`,()=>{S=o;if(!S.books.find(x=>x.id===S.cur))S.cur=S.books[0]?.id||null;save();tab=null;show();toast('復元しました')})});
+  let sel=new Set(b.curs);
+  const drawRates=()=>{const m=$('cmain').value;sel.add(m);for(const x of $('cset').children)x.setAttribute('aria-pressed',sel.has(x.dataset.k));};
+  drawRates();
+  $('cmain').addEventListener('change',drawRates);
+  $('cset').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const k=t.dataset.k;
+    if(k===$('cmain').value){toast('基準の通貨は外せません');return}
+    if(sel.has(k)&&b.entries.some(x=>(x.cy||b.cur)===k)){toast(`${CUR[k][0]}の記録があるので外せません`);return}
+    sel.has(k)?sel.delete(k):sel.add(k);drawRates()});
+  $('cf').addEventListener('submit',ev=>{ev.preventDefault();const m=$('cmain').value;
+    for(const x of b.entries)if(!x.cy)x.cy=b.cur;
+    b.cur=m;b.curs=[m,...[...sel].filter(c=>c!==m)];save();vc=m;show();toast('通貨の設定を保存しました')});
+  bindExtra(b);
+}
+function extraSettings(b){
+  const kid=b.kind==='kid',L={in:kid?'もらったお金':'収入',out:kid?'使ったお金':'支出'};
+  const custom=[...b.cats.out.map(c=>['out',c]),...b.cats.in.map(c=>['in',c])];
+  const inp='style="width:100%;height:46px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink)"';
+  return `<div class="card"><h3>オリジナルのカテゴリ</h3><p style="margin:0 0 10px">基本のカテゴリ以外に必要な項目を追加できます。例：語学スクール、ビザ更新、習い事</p>
+  <form id="ctf" class="fxg" novalidate><label class="field">区分<select id="ctt"><option value="out">${L.out}</option><option value="in">${L.in}</option></select></label><label class="field">名前<input id="ctn" maxlength="10" placeholder="例：語学スクール"></label><button class="btn sm" type="submit">追加</button></form>
+  <div class="chips" id="ctl" style="margin-top:10px">${custom.length?custom.map(([t,c])=>`<button type="button" data-dt="${t}" data-dc="${esc(c)}" aria-label="${esc(c)}を消す">${L[t]} · ${esc(c)} ✕</button>`).join(''):'<span style="color:var(--mute);font-size:14px">まだ追加したカテゴリはありません。</span>'}</div></div>
+  <div class="card"><h3>毎月の固定${kid?'おこづかい・支出':'支出・収入'}</h3><p style="margin:0 0 10px">${kid?'毎月のおこづかいのように':'家賃、通信費、保険料、給与のように'}毎月同じ日に動くお金を登録しておくと、その日が過ぎると自動で記録されます。金額が違う月はその記録だけ直してください。</p>
+  <form id="fxf" class="fxg" novalidate><label class="field">区分<select id="fxt"><option value="out">${L.out}</option><option value="in">${L.in}</option></select></label><label class="field">カテゴリ<select id="fxc"></select></label><label class="field">名前<input id="fxn" maxlength="15" placeholder="例：家賃"></label><label class="field">金額<input id="fxa" class="amt" inputmode="decimal" placeholder="0" ${inp}></label>${b.curs.length>1?`<label class="field">通貨<select id="fxy">${b.curs.map(c=>`<option value="${c}">${CUR[c][0]}</option>`).join('')}</select></label>`:''}<label class="field">毎月何日<select id="fxd">${[...Array(31)].map((_,i)=>`<option value="${i+1}">${i+1}日${i===30?'（月末）':''}</option>`).join('')}</select></label><button class="btn sm" type="submit" style="grid-column:1/-1">固定項目を登録</button></form>
+  <div style="margin-top:8px">${b.fixed.length?b.fixed.map(f=>`<div class="it" style="grid-template-columns:minmax(0,1fr) auto auto"><div><div>${esc(f.name)}</div><div class="c">毎月${f.day}日 · ${esc(f.c)}</div></div><div class="a num" style="color:var(--${f.t==='in'?'in':'out'})">${f.t==='in'?'+':'−'}${money(f.a,f.cy)}</div><button type="button" data-fx="${f.id}" aria-label="固定項目を消す">✕</button></div>`).join(''):'<p class="empty" style="padding:6px">まだ登録した固定項目はありません。</p>'}</div></div>
+  <div class="card"><h3>Excelに移す</h3><p style="margin:0 0 10px">記録を表の形でコピーします。ExcelやGoogleスプレッドシートの最初のセル（A1）を選んで貼り付けると、日付・区分・カテゴリ・内容・金額・通貨がセルにそろって入ります。</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-xl="m">${+ym.slice(5)}月の記録をコピー</button><button class="btn sm line" type="button" data-xl="y">${ym.slice(0,4)}年の記録をコピー</button><button class="btn sm line" type="button" data-xl="a">すべての記録をコピー</button></div><textarea id="xout" readonly hidden aria-label="表形式の記録" style="margin-top:10px"></textarea></div>`;
+}
+function bindExtra(b){
+  const kid=b.kind==='kid';
+  $('ctf').addEventListener('submit',ev=>{ev.preventDefault();const t=$('ctt').value,n=$('ctn').value.trim();if(!n){toast('カテゴリの名前を入れてください');return}
+    if(catsOf(b,t).includes(n)){toast('すでにあるカテゴリです');return}b.cats[t].push(n);save();show();toast(`「${n}」カテゴリを追加しました`)});
+  for(const el of document.querySelectorAll('[data-dc]'))el.addEventListener('click',()=>{const t=el.dataset.dt,c=el.dataset.dc;ask(`「${c}」カテゴリを消しますか？すでに書いた記録はそのまま残ります。`,()=>{b.cats[t]=b.cats[t].filter(x=>x!==c);save();show()})});
+  const fillC=()=>{$('fxc').innerHTML=catsOf(b,$('fxt').value).map(c=>`<option>${esc(c)}</option>`).join('')};fillC();$('fxt').addEventListener('change',fillC);
+  const fy=()=>$('fxy')?$('fxy').value:b.cur;
+  $('fxa').addEventListener('input',ev=>{ev.target.value=fmtIn(ev.target.value,fy())});
+  $('fxf').addEventListener('submit',ev=>{ev.preventDefault();const a=parseIn($('fxa').value),name=$('fxn').value.trim()||$('fxc').value;
+    if(!a){toast('金額を入れてください');$('fxa').focus();return}
+    b.fixed.push({id:uid(),name,a,t:$('fxt').value,c:$('fxc').value,cy:fy(),day:+$('fxd').value,from:today().slice(0,7)});save();ym=today().slice(0,7);show();toast(`「${name}」を毎月の固定項目に登録しました`)});
+  for(const el of document.querySelectorAll('[data-fx]'))el.addEventListener('click',()=>{const f=b.fixed.find(x=>x.id===el.dataset.fx);ask(`「${f.name}」の固定項目を消しますか？すでに記録されたものはそのまま残ります。`,()=>{b.fixed=b.fixed.filter(x=>x!==f);save();show()})});
+  for(const el of document.querySelectorAll('[data-xl]'))el.addEventListener('click',async()=>{const k=el.dataset.xl;
+    const arr=b.entries.filter(x=>k==='a'||x.d.startsWith(k==='m'?ym:ym.slice(0,4))).sort((a,c)=>a.d<c.d?-1:a.d>c.d?1:0);
+    if(!arr.length){toast('コピーする記録がありません');return}
+    const cl=v=>String(v).replace(/[\t\n]/g,' ');
+    const txt=['日付\t区分\tカテゴリ\t内容\t金額\t通貨',...arr.map(x=>[x.d,x.t==='in'?(kid?'もらったお金':'収入'):(kid?'使ったお金':'支出'),cl(x.c),cl(x.m||''),x.a,CUR[x.cy||b.cur][0]].join('\t'))].join('\n');
+    $('xout').hidden=false;$('xout').value=txt;
+    try{await navigator.clipboard.writeText(txt);toast(`記録${arr.length}件を表の形でコピーしました。Excelに貼り付けてみてください`)}catch(e){$('xout').select();toast('コピーできませんでした。下の内容を長押ししてコピーしてください')}});
+}
+if(!storeOK){const w=document.createElement('div');w.setAttribute('role','alert');w.style.cssText='background:#3a1714;color:#fff8ec;padding:10px 16px;text-align:center;font-size:15px';w.textContent='いまの画面では記録が保存されません。ChromeやSafariなど通常のブラウザで開いてください。';document.body.prepend(w)}
+show();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
